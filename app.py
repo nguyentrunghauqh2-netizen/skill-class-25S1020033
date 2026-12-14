@@ -8,8 +8,14 @@ lop = [
 
 
 def dang_ky(ma_lop, ma_sv):
-    pass
+    # Tìm lớp học theo mã lớp
+    for l in lop:
+        if l["ma"] == ma_lop:
+            l["ds_sv"].append(ma_sv)
+            return True
 
+    # Không tìm thấy lớp học
+    return False
 
 def xem_lop():
     pass
