@@ -8,8 +8,24 @@ lop = [
 
 
 def dang_ky(ma_lop, ma_sv):
-    pass
+    # Tìm lớp học theo mã lớp
+    for l in lop:
+        if l["ma"] == ma_lop:
 
+            # Kiểm tra lớp đã đủ sĩ số
+            if len(l["ds_sv"]) >= l["si_so"]:
+                return False
+
+            # Ngăn sinh viên đăng ký trùng trong cùng một lớp
+            if ma_sv in l["ds_sv"]:
+                return False
+
+            # Thêm sinh viên khi đáp ứng đủ điều kiện
+            l["ds_sv"].append(ma_sv)
+            return True
+
+    # Không tìm thấy lớp học
+    return False
 
 def xem_lop():
     pass
