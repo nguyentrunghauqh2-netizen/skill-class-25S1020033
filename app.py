@@ -71,6 +71,11 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
     # Ngăn sinh viên đăng ký trùng trong lớp mới
     if ma_sv in lop_dich["ds_sv"]:
         return False
+    # Chỉ cập nhật dữ liệu khi đáp ứng đầy đủ điều kiện
+    lop_nguon["ds_sv"].remove(ma_sv)
+    lop_dich["ds_sv"].append(ma_sv)
+
+    return True
 
 
 if __name__ == "__main__":
