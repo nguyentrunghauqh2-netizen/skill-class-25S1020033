@@ -35,6 +35,12 @@ def xem_lop():
         so_da_dang_ky = len(lop_hoc["ds_sv"])
         tong_hoc_phi += so_da_dang_ky * HOC_PHI
 
+        # Hiển thị thông tin của từng lớp học
+        print(f"Mã lớp: {lop_hoc['ma']} - "
+              f"Tên lớp: {lop_hoc['ten']} - "
+              f"Số sinh viên đã đăng ký: {so_da_dang_ky} - "
+              f"Sĩ số: {lop_hoc['si_so']}")
+
     return tong_hoc_phi
 
 
