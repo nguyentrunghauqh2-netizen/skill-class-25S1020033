@@ -45,7 +45,32 @@ def xem_lop():
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    lop_nguon = None
+    lop_dich = None
+
+    # Tìm lớp cũ và lớp mới theo mã lớp
+    for lop_hoc in lop:
+        if lop_hoc["ma"] == lop_cu:
+            lop_nguon = lop_hoc
+
+        if lop_hoc["ma"] == lop_moi:
+            lop_dich = lop_hoc
+
+    # Kiểm tra sự tồn tại của cả hai lớp
+    if lop_nguon is None or lop_dich is None:
+        return False
+
+    # Kiểm tra sinh viên có trong lớp cũ hay không
+    if ma_sv not in lop_nguon["ds_sv"]:
+        return False
+
+    # Kiểm tra lớp mới đã đủ sĩ số
+    if len(lop_dich["ds_sv"]) >= lop_dich["si_so"]:
+        return False
+
+    # Ngăn sinh viên đăng ký trùng trong lớp mới
+    if ma_sv in lop_dich["ds_sv"]:
+        return False
 
 
 if __name__ == "__main__":
